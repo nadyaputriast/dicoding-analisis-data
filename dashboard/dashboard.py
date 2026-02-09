@@ -5,6 +5,7 @@ import streamlit as st
 import folium
 from streamlit_folium import st_folium
 from babel.numbers import format_currency
+import os
 
 # ==============================================================================
 # CONFIGURATION
@@ -17,11 +18,15 @@ sns.set(style='darkgrid')
 # ==============================================================================
 @st.cache_data
 def load_data():
-    """Memuat data dari CSV."""
+    """Memuat data dari CSV dengan path dinamis."""
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    
+    file_path = os.path.join(script_dir, "main_data.csv")
+    
     try:
-        all_df = pd.read_csv("main_data.csv")
+        all_df = pd.read_csv(file_path)
     except FileNotFoundError:
-        st.error("File 'main_data.csv' tidak ditemukan. Pastikan file ada di folder yang sama dengan script.")
+        st.error(f"File tidak ditemukan di path: {file_path}")
         return pd.DataFrame()
     
     # Ubah ke datetime
